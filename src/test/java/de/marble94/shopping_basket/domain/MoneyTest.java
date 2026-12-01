@@ -6,9 +6,9 @@ import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;
 import java.math.BigDecimal;
 import org.junit.jupiter.api.Test;
 
-public class MoneyTest {
+class MoneyTest {
     @Test
-    public void initializes() {
+    void initializes() {
         assertThat(Money.euro("0")).isEqualTo(Money.ZERO);
         assertThat(new Money(BigDecimal.ZERO)).isEqualTo(Money.ZERO);
         assertThatThrownBy(() -> Money.euro("-1.00")).isInstanceOf(IllegalArgumentException.class);
