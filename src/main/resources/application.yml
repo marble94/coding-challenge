@@ -1,3 +1,14 @@
 spring:
   application:
     name: shopping-basket
+
+shop:
+  inventory:
+    A0001: 12.99
+    A0002: 3.99
+  deals:
+    - product: A0002
+      type: BUY_ONE_GET_ONE_FREE
+    - product: A0001
+      type: PERCENT_OFF
+      percent: 10
