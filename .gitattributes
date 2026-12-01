@@ -1,2 +1,13 @@
-/mvnw text eol=lf
+# Default: normalize text files to LF in the repo
+* text=auto eol=lf
+
+# Windows scripts need CRLF
 *.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Shell scripts and git hooks must stay LF
+/mvnw text eol=lf
+.githooks/* text eol=lf
+
+# Binary files
+*.jar binary

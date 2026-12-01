@@ -1,0 +1,11 @@
+#!/bin/sh
+files=$(git diff --cached --name-only --diff-filter=ACMR -- '*.java')
+[ -z "$files" ] && exit 0
+
+echo "Formatting staged Java files..."
+if ! sh ./mvnw -q spotless:apply; then
+  echo "Spotless failed, commit aborted."
+  exit 1
+fi
+
+echo "$files" | xargs git add
